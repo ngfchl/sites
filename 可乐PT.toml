@@ -1,0 +1,151 @@
+# ColaPT（可乐PT）https://www.colapt.com/
+# 站点为前后端分离的 JS 渲染应用。
+#
+# 本配置的页面路径与 XPath 规则仅供浏览器插件在渲染后的 DOM 上使用，
+# 不参与 go-harvest 服务端解析；go-harvest 的搜索/信息/下载走站点开放 API
+# （契约版本 25.0.0，文档 /api-docs），API 地址与 JSON 字段解析硬编码在
+# internal/service/ptspider/colapt.go，鉴权 X-API-Key（Key 明文存 authkey 字段，
+# 在站点「账号设置 → API Key」新建并勾选 read + download 范围）。
+# 限流：读取 60 次/分钟（关键词搜索 30 次/分钟），下载 120 次/分钟。
+search_torrents = true
+get_info = true
+sign_in = false           # 站点无签到端点
+repeat_torrents = false   # 哈希反查接口（POST /api/v1/torrents/hashes）暂未接入
+brush_free = true         # 版本条目含 promotion 字段，可识别促销
+brush_rss = true
+hr_discern = true         # 条目携带 hit_and_run
+
+url = ["https://www.colapt.com/", ]
+name = "可乐PT"
+nickname = "ColaPT"
+tags = "电影,剧集,动漫,综艺,纪录片"
+type = "pt"
+nation = "china"
+alive = true
+proxy = true
+structure = "ColaPT"
+
+# ===== 前端页面地址（JS 渲染，供浏览器插件使用） =====
+page_index = "torrents"
+page_torrents = "torrents"
+page_search = ["torrents?q={}", ]
+page_detail = "torrents/{}"
+page_download = "torrents/{}"
+page_user = "account"
+
+# ===== 种子列表 XPath 规则（作用于渲染后的列表页 DOM，供浏览器插件使用） =====
+# 注意：以下规则基于列表页常见 DOM 结构编写，需在浏览器中按实际渲染结果校准。
+torrents_rule = "//table[contains(@class,'torrents')]//tr[position()>1]"
+torrent_title_rule = ".//a[contains(@href,'torrents/')][1]"
+torrent_detail_url_rule = ".//a[contains(@href,'torrents/')]/@href"
+torrent_subtitle_rule = ".//td[contains(@class,'name')]//span[contains(@class,'subtitle')]"
+torrent_size_rule = ".//td[contains(@class,'size')]"
+torrent_category_rule = ".//td[contains(@class,'category')]"
+torrent_sale_rule = ".//td[contains(@class,'promotion')] | .//*[contains(@class,'free')]"
+torrent_seeders_rule = ".//td[contains(@class,'seeders')]"
+torrent_leechers_rule = ".//td[contains(@class,'leechers')]"
+torrent_completers_rule = ".//td[contains(@class,'completions')]"
+torrent_hr_rule = ".//*[contains(@class,'hit-and-run')]"
+torrent_release_rule = "./td[3]"
+
+# ===== 用户信息 XPath 规则（作用于渲染后的账号页面 DOM，供浏览器插件使用） =====
+my_username_rule = "//span[contains(@class,'username')]"
+my_uid_rule = ""
+my_time_join_rule = "//*[contains(text(),'注册')]/following-sibling::*[1]"
+my_uploaded_rule = "//*[contains(text(),'上传量')]/following-sibling::*[1]"
+my_downloaded_rule = "//*[contains(text(),'下载量')]/following-sibling::*[1]"
+my_ratio_rule = "//*[contains(text(),'分享率')]/following-sibling::*[1]"
+my_bonus_rule = "//*[contains(text(),'瓶盖')]/following-sibling::*[1]"
+my_level_rule = "//*[contains(text(),'等级')]/following-sibling::*[1]"
+my_seed_rule = "//*[contains(text(),'做种')]/following-sibling::*[1]"
+my_leech_rule = "//*[contains(text(),'下载中')]/following-sibling::*[1]"
+my_invitation_rule = ""
+my_email_rule = ""
+my_latest_active_rule = ""
+my_per_hour_bonus_rule = ""
+my_score_rule = ""
+
+hr = true
+
+# ===== 用户等级阶梯（站点页面 /account/rank） =====
+# 晋级规则：满足条件后手动晋级，同时消耗瓶盖（bonus）与核子可乐（score）。
+# days=注册周数；uploaded=真实上传量；ratio=分享率；torrents=完成数；
+# bonus=瓶盖余额；score=核子可乐（发布帖子数）。
+[level."迷你罐"]
+level_id = 1
+level = "mini_can"
+name = "迷你罐"
+days = 0
+rights = "注册即得的默认等级。"
+
+[level."经典罐"]
+level_id = 2
+level = "classic_can"
+name = "经典罐"
+days = 1
+uploaded = "50 GB"
+ratio = 1.0
+torrents = 5
+bonus = 22000
+score = 35
+rights = "达标后手动晋级，消耗 22,000 瓶盖和 35 核子可乐。"
+
+[level."玻璃瓶"]
+level_id = 3
+level = "glass_bottle"
+name = "玻璃瓶"
+days = 4
+uploaded = "200 GB"
+ratio = 1.2
+torrents = 20
+bonus = 93000
+score = 115
+rights = "达标后手动晋级，消耗 93,000 瓶盖和 115 核子可乐。"
+
+[level."分享装"]
+level_id = 4
+level = "sharing_pack"
+name = "分享装"
+days = 13
+uploaded = "1 TB"
+ratio = 1.5
+torrents = 50
+bonus = 272000
+score = 300
+rights = "达标后手动晋级，消耗 272,000 瓶盖和 300 核子可乐。"
+
+[level."家庭装"]
+level_id = 5
+level = "family_pack"
+name = "家庭装"
+days = 26
+uploaded = "5 TB"
+ratio = 2.0
+torrents = 100
+bonus = 433000
+score = 450
+rights = "达标后手动晋级，消耗 433,000 瓶盖和 450 核子可乐。"
+
+[level."可乐收藏家"]
+level_id = 6
+level = "cola_collector"
+name = "可乐收藏家"
+days = 52
+uploaded = "20 TB"
+ratio = 2.5
+torrents = 300
+bonus = 923000
+score = 925
+rights = "达标后手动晋级，消耗 923,000 瓶盖和 925 核子可乐。"
+
+[level."可乐大亨"]
+level_id = 7
+level = "cola_tycoon"
+name = "可乐大亨"
+days = 104
+uploaded = "50 TB"
+ratio = 3.0
+torrents = 1000
+bonus = 1865000
+score = 1825
+rights = "达标后手动晋级，消耗 1,865,000 瓶盖和 1,825 核子可乐。"
