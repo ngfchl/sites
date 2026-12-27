@@ -10,7 +10,7 @@ brush_free = true
 hr_discern = false
 search_torrents = true
 page_index = "index"
-page_user = "api/auth/me"
+page_user = "api/v1/auth/me"
 page_message = "messages"
 page_torrents = "torrents"
 page_search = [ "torrents?search={}",]
@@ -18,3 +18,311 @@ structure = "StageAbove"
 type = "pt"
 nation = "china"
 alive = true
+
+# 用户等级表（StageAbove 框架：days=注册周数，缺失字段置 0）
+
+[level.Lv0]
+level_id = 0
+level = "布衣"
+name = "布衣"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = false
+graduation = false
+rights = "初始等级。"
+
+[level.Lv1]
+level_id = 1
+level = "看客"
+name = "看客"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = false
+graduation = false
+rights = "注册即获得。可用功能：下载种子、候选区、求种、评论、使用集市、上传字幕、查看 NFO、查看种子结构、编辑个性条、购买邀请、候选反对票。"
+
+[level.Lv2]
+level_id = 2
+level = "熟客"
+name = "熟客"
+days = 4
+uploaded = "40000"
+downloaded = "50GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 1.05
+keep_account = false
+graduation = false
+rights = "必须注册满 4 周，并且累计做种积分至少 40000，下载至少 50GB，分享率大于 1.05。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 0.95，你将自动降级。首次升级奖励：永久邀请 × 1。可用功能同 Lv.1 看客。"
+
+[level.Lv3]
+level_id = 3
+level = "雅士"
+name = "雅士"
+days = 8
+uploaded = "80000"
+downloaded = "120GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 1.55
+keep_account = false
+graduation = false
+rights = "必须注册满 8 周，并且累计做种积分至少 80000，下载至少 120GB，分享率大于 1.55。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 1.45，你将自动降级。可用功能同 Lv.1 看客。"
+
+[level.Lv4]
+level_id = 4
+level = "戏痴"
+name = "戏痴"
+days = 15
+uploaded = "150000"
+downloaded = "300GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 2.05
+keep_account = false
+graduation = false
+rights = "必须注册满 15 周，并且累计做种积分至少 150000，下载至少 300GB，分享率大于 2.05。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 1.95，你将自动降级。首次升级奖励：永久邀请 × 2。可用功能同 Lv.1 看客。"
+
+[level.Lv5]
+level_id = 5
+level = "戏狂"
+name = "戏狂"
+days = 25
+uploaded = "250000"
+downloaded = "500GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 2.55
+keep_account = false
+graduation = false
+rights = "必须注册满 25 周，并且累计做种积分至少 250000，下载至少 500GB，分享率大于 2.55。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 2.45，你将自动降级。可用功能同 Lv.1 看客。"
+
+[level.Lv6]
+level_id = 6
+level = "老票友"
+name = "老票友"
+days = 40
+uploaded = "400000"
+downloaded = "750GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 3.05
+keep_account = false
+graduation = false
+rights = "必须注册满 40 周，并且累计做种积分至少 400000，下载至少 750GB，分享率大于 3.05。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 2.95，你将自动降级。首次升级奖励：永久邀请 × 3。可用功能同 Lv.1 看客。"
+
+[level.Lv7]
+level_id = 7
+level = "名票"
+name = "名票"
+days = 60
+uploaded = "600000"
+downloaded = "1024GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 3.55
+keep_account = false
+graduation = false
+rights = "必须注册满 60 周，并且累计做种积分至少 600000，下载至少 1024GB，分享率大于 3.55。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 3.45，你将自动降级。可用功能同 Lv.1 看客。"
+
+[level.Lv8]
+level_id = 8
+level = "名角"
+name = "名角"
+days = 80
+uploaded = "800000"
+downloaded = "1536GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 4.05
+keep_account = false
+graduation = false
+rights = "必须注册满 80 周，并且累计做种积分至少 800000，下载至少 1536GB，分享率大于 4.05。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 3.95，你将自动降级。首次升级奖励：永久邀请 × 5。可用功能同 Lv.1 看客。"
+
+[level.Lv9]
+level_id = 9
+level = "台柱"
+name = "台柱"
+days = 100
+uploaded = "1000000"
+downloaded = "3072GB"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 4.55
+keep_account = true
+graduation = true
+rights = "必须注册满 100 周，并且累计做种积分至少 1000000，下载至少 3072GB，分享率大于 4.55。当条件符合时将被自动提升。注意，无论何时，如果你的分享率低于 4.45，你将自动降级。首次升级奖励：永久邀请 × 10。"
+
+[level.Lv10]
+level_id = 10
+level = "养老族"
+name = "养老族"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
+
+[level.Lv11]
+level_id = 11
+level = "贵宾"
+name = "贵宾"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。可用功能：使用资源界面、发送邀请、浏览成人区。"
+
+[level.Lv12]
+level_id = 12
+level = "发布员"
+name = "发布员"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。可用功能：直接发布种子、发布到官方区、高级发布选项、设置促销、设置 H&R、设置置顶、匿名发布、发布到成人区。"
+
+[level.Lv13]
+level_id = 13
+level = "组长"
+name = "组长"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
+
+[level.Lv14]
+level_id = 14
+level = "总版主"
+name = "总版主"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
+
+[level.Lv15]
+level_id = 15
+level = "管理员"
+name = "管理员"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
+
+[level.Lv16]
+level_id = 16
+level = "系统管理员"
+name = "系统管理员"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
+
+[level.Lv17]
+level_id = 17
+level = "站长"
+name = "站长"
+days = 0
+uploaded = "0"
+downloaded = "0"
+bonus = 0.0
+score = 0
+torrents = 0
+leeches = 0
+seeding_delta = 0.0
+ratio = 0
+keep_account = true
+graduation = true
+rights = "特殊等级，不参与自动升级。"
